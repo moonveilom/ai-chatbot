@@ -3,88 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cirro: a cloud chatbot</title>
+<title>CloudMate</title>
 <meta name="description" content="A cloud-based AI chatbot that shows the trip every message takes.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231f4fd8'/><circle cx='21' cy='12' r='6' fill='%23ffc931'/><path d='M8 25a5 5 0 0 1 0-10 7 7 0 0 1 13 1 4.500 4.500 0 0 1 2 9z' fill='%23fff'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%236a5acd'/><path d='M8 25a5 5 0 0 1 0-10 7 7 0 0 1 13 1 4.500 4.500 0 0 1 2 9z' fill='%23fff'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500..800&family=Onest:wght@400..700&display=swap">
-<style>
-:root { color-scheme:light; --sky:#1f4fd8; --sky2:#3a6cf0; --sky3:#6f9bfa; --mist:#e6efff; --sun:#ffc931; --ink:#0f2350; --soft:#4d5f8a; --line:#c9d8f7; --bad:#b3261e; --good:#14804a; --display:"Baloo 2","Trebuchet MS",sans-serif; }
-* { box-sizing:border-box; }
-[hidden] { display:none !important; }
-body { margin:0; background:var(--mist); color:var(--ink); font:16px/1.6 Onest,system-ui,sans-serif; }
-button,input,textarea { font:inherit; color:inherit; }
-button { cursor:pointer; } button:disabled { cursor:not-allowed; opacity:.5; }
-:focus-visible { outline:3px solid var(--sun); outline-offset:2px; box-shadow:0 0 0 2px var(--ink); }
-h1,h2,h3 { font-family:var(--display); line-height:1.15; margin:0; text-wrap:balance; }
-.page { height:100vh; height:100dvh; display:flex; flex-direction:column; }
-.top { display:flex; align-items:center; gap:24px; padding:12px 24px; background:#fff; }
-.brand { display:flex; align-items:center; gap:10px; font:700 26px/1 var(--display); }
-.brand svg { width:34px; height:34px; }
-nav { display:flex; gap:4px; }
-nav button { border:0; background:none; padding:8px 14px; border-radius:99px; font-weight:500; color:var(--soft); white-space:nowrap; }
-nav button:hover { color:var(--ink); } nav button[aria-current=page] { background:var(--ink); color:#fff; }
-#status { margin-left:auto; font-size:14px; color:var(--soft); display:flex; align-items:center; gap:8px; }
-.dot { width:10px; height:10px; border-radius:50%; background:var(--sun); flex:none; } .dot.ok { background:var(--good); } .dot.bad { background:var(--bad); }
-.view { flex:1; min-height:0; }
-/* Chat */
-#chatView { display:grid; grid-template-columns:minmax(320px,400px) 1fr; }
-.trip { background:var(--sky); position:relative; overflow:hidden; min-height:0; display:flex; flex-direction:column; }
-.trip svg { width:100%; flex:1; min-height:0; display:block; }
-.trip text { font-family:Onest,system-ui,sans-serif; fill:var(--ink); text-anchor:middle; }
-.trip .name { font:700 19px var(--display); } .trip .time { font-size:14px; fill:var(--soft); }
-.wire { fill:none; stroke:#fff; stroke-width:3; stroke-dasharray:2 10; stroke-linecap:round; opacity:.75; }
-.cloud { fill:#fff; } .stop.active .cloud { fill:var(--sun); } .stop.active .time { fill:var(--ink); }
-#tripNote { background:var(--ink); color:#fff; margin:0; padding:12px 20px; font-size:14px; min-height:68px; display:flex; align-items:center; }
-.talk { display:flex; flex-direction:column; min-height:0; min-width:0; background:#fff; }
-#chat { flex:1; overflow-y:auto; padding:32px 32px 16px; }
-#chat > * { max-width:720px; margin-inline:auto; }
-.hello h1 { font-size:clamp(34px,4.4vw,54px); font-weight:800; max-width:13em; }
-.hello p { max-width:54ch; color:var(--soft); margin:14px 0 24px; }
-.ideas { display:flex; flex-wrap:wrap; gap:10px; }
-.ideas button,.plain { background:#fff; border:2px solid var(--line); border-radius:99px; padding:8px 16px; font-weight:500; }
-.ideas button:hover,.plain:hover:not(:disabled) { border-color:var(--sky); }
-.row { display:flex; flex-direction:column; margin-bottom:22px; }
-.me { align-items:flex-end; }
-.me .body { background:var(--sky); color:#fff; padding:10px 18px; border-radius:22px 22px 4px 22px; max-width:85%; white-space:pre-wrap; overflow-wrap:anywhere; }
-.bot .body { overflow-wrap:anywhere; max-width:68ch; } .bot .body > :first-child { margin-top:0; } .bot .body > :last-child { margin-bottom:0; }
-.body p,.body ul,.body ol,.body pre { margin:10px 0; } .body ul,.body ol { padding-left:24px; } .body h3 { font-size:20px; margin:18px 0 4px; }
-.body pre { background:var(--mist); border-radius:10px; padding:12px 14px; overflow-x:auto; } code { font:14px/1.5 ui-monospace,Consolas,monospace; } .body :not(pre) > code { background:var(--mist); padding:1px 5px; border-radius:5px; }
-.foot { display:flex; gap:14px; flex-wrap:wrap; font-size:13px; color:var(--soft); margin-top:8px; }
-.foot button,.again { border:0; background:none; padding:0; font-weight:600; color:var(--sky); text-decoration:underline; text-underline-offset:3px; }
-.fail .body { color:var(--bad); }
-form.ask { max-width:784px; width:100%; margin:0 auto; padding:8px 32px 6px; }
-.box { display:flex; align-items:flex-end; gap:8px; border:2px solid var(--ink); border-radius:26px; padding:6px 6px 6px 20px; }
-.box:focus-within { border-color:var(--sky); box-shadow:0 0 0 3px var(--line); }
-.box textarea { flex:1; min-width:0; border:0; outline:0; box-shadow:none; resize:none; background:none; padding:8px 0; max-height:150px; }
-.go { background:var(--sun); border:0; border-radius:99px; padding:8px 22px; font:700 18px/1.5 var(--display); color:var(--ink); }
-.under { display:flex; justify-content:space-between; gap:12px; max-width:784px; width:100%; margin:0 auto; padding:0 32px 14px; font-size:13px; color:var(--soft); }
-.under button { border:0; background:none; padding:0; font-weight:600; color:var(--sky); white-space:nowrap; }
-/* Other views */
-.sheet { overflow-y:auto; padding:40px 24px 64px; } .sheet > div { max-width:1040px; margin:0 auto; }
-.sheet h1 { font-size:40px; } .sheet h2 { font-size:24px; margin:40px 0 14px; } .lead { color:var(--soft); max-width:62ch; margin:8px 0 28px; }
-.sign { max-width:420px; } .sign label { font-weight:600; } .sign input { width:100%; border:2px solid var(--ink); border-radius:12px; padding:10px 14px; margin:6px 0 14px; background:#fff; }
-.err { color:var(--bad); min-height:1.6em; }
-.bar0 { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; } .tools { display:flex; gap:8px; flex-wrap:wrap; }
-.nums { display:flex; flex-wrap:wrap; gap:12px 56px; } .nums b { display:block; font:800 44px/1.1 var(--display); } .nums span { color:var(--soft); }
-.bars { display:flex; align-items:flex-end; gap:10px; height:200px; border-bottom:2px solid var(--ink); } .bars > div { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; font-weight:600; }
-.bars i { display:block; width:min(100%,56px); background:var(--sky); border-radius:4px 4px 0 0; } .days { display:flex; gap:10px; font-size:14px; color:var(--soft); } .days span { flex:1; text-align:center; padding-top:6px; }
-.wide { overflow-x:auto; background:#fff; border-radius:14px; padding:6px 20px; } table { width:100%; min-width:680px; border-collapse:collapse; font-size:15px; } th,td { text-align:left; vertical-align:top; padding:12px 16px 12px 0; } tr + tr td,tbody tr td { border-top:1px solid var(--line); } th { font-weight:600; color:var(--soft); } .nw { white-space:nowrap; }
-.clip { max-height:4.8em; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; }
-ol.steps { padding-left:22px; max-width:68ch; margin:0; } .steps li { padding-left:6px; margin-bottom:12px; }
-.state { display:flex; align-items:center; gap:8px; white-space:nowrap; }
-@media (max-width:860px) {
-  .top { padding:10px 14px; gap:8px 12px; flex-wrap:wrap; } nav { order:3; width:100%; } nav button { padding:6px 12px; font-size:15px; }
-  #chatView { grid-template-columns:1fr; grid-template-rows:auto 1fr; } .trip svg { display:none; } #tripNote { min-height:0; padding:8px 16px; font-size:13px; }
-  #chat { padding:22px 16px 8px; } form.ask { padding:8px 12px 6px; } .under { padding:0 16px 10px; } .sheet { padding:26px 16px 48px; } .sheet h1 { font-size:32px; }
-}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500..800&family=Nunito:wght@400..800&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-mood="sleepy">
 <div class="page">
 <header class="top">
-  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="21" cy="11" r="7" fill="#ffc931"/><path d="M8 26a5.500 5.500 0 0 1 0-11 7.500 7.500 0 0 1 14 1 5 5 0 0 1 2 10z" fill="#1f4fd8"/></svg>Cirro</div>
+  <div class="brand"><svg viewBox="0 0 34 26" aria-hidden="true"><path d="M8 25a7 7 0 0 1-1-14A10 10 0 0 1 26 9a8 8 0 0 1 0 16z" fill="#6a5acd"/><circle cx="13" cy="16" r="1.700" fill="#fff"/><circle cx="21" cy="16" r="1.700" fill="#fff"/><path d="M15 19q2 2 4 0" fill="none" stroke="#fff" stroke-width="1.500" stroke-linecap="round"/></svg>CloudMate</div>
   <nav aria-label="Main">
     <button type="button" data-view="chatView" aria-current="page">Chat</button>
     <button type="button" data-view="dashView">Dashboard</button>
@@ -95,21 +25,35 @@ ol.steps { padding-left:22px; max-width:68ch; margin:0; } .steps li { padding-le
 
 <main class="view" id="chatView">
   <section class="trip" aria-label="Route of your message">
-    <svg viewBox="0 0 360 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <path d="M-200 340Q90 290 180 330T560 310V700H-200z" fill="#3a6cf0"/><path d="M-200 480Q60 430 200 470T560 450V700H-200z" fill="#6f9bfa"/>
-      <path class="wire" id="w1" d="M180 500C120 450 130 400 180 350"/><path class="wire" id="w2" d="M180 300C160 230 80 250 98 165"/><path class="wire" id="w3" d="M180 300C200 230 280 270 262 205"/>
-      <g class="stop" id="sBrowser"><rect class="cloud" x="104" y="492" width="152" height="74" rx="12"/><circle cx="118" cy="504" r="3.500" fill="#1f4fd8"/><circle cx="129" cy="504" r="3.500" fill="#1f4fd8"/><text class="name" x="180" y="530">Your browser</text><text class="time" x="180" y="551"></text></g>
-      <g class="stop" id="sRender" transform="translate(180 325)"><path class="cloud" d="M-66 36a30 30 0 0 1-4-60 44 44 0 0 1 78-18 34 34 0 0 1 52 18 30 30 0 0 1 8 60z"/><text class="name" y="4">Render</text><text class="time" y="24"></text></g>
-      <g class="stop" id="sGemini" transform="translate(98 130)"><path class="cloud" d="M-54 36a29 29 0 0 1-6-58 42 42 0 0 1 74-20 32 32 0 0 1 42 20 29 29 0 0 1 2 58z"/><text class="name" y="4">Gemini</text><text class="time" y="24"></text></g>
-      <g class="stop" id="sSupabase" transform="translate(262 170)"><path class="cloud" d="M-54 36a29 29 0 0 1-6-58 34 34 0 0 1 48-18 42 42 0 0 1 68 18 29 29 0 0 1 2 58z"/><text class="name" y="4">Supabase</text><text class="time" y="24"></text></g>
-      <circle id="packet" r="11" fill="#ffc931" stroke="#0f2350" stroke-width="3" cx="180" cy="500" visibility="hidden"/>
+    <svg class="mini" viewBox="-110 -105 230 175" aria-hidden="true"><g class="float"><g fill="#fff"><circle cx="-66" cy="18" r="40"/><circle cx="-32" cy="-24" r="46"/><circle cx="30" cy="-28" r="52"/><circle cx="70" cy="16" r="42"/><rect x="-104" y="4" width="216" height="62" rx="31"/></g>
+      <g class="face" transform="translate(2 -8)" style="display:inline"><circle class="cheek" cx="-48" cy="16" r="10"/><circle class="cheek" cx="48" cy="16" r="10"/>
+        <g class="open"><circle cx="-28" r="8"/><circle cx="28" r="8"/><circle class="shine" cx="-25" cy="-3" r="2.500"/><circle class="shine" cx="31" cy="-3" r="2.500"/></g>
+        <g class="up"><circle cx="-24" cy="-6" r="8"/><circle cx="32" cy="-6" r="8"/><circle class="shine" cx="-20" cy="-10" r="3"/><circle class="shine" cx="36" cy="-10" r="3"/></g>
+        <g class="closed"><path d="M-37 0q9 8 18 0M19 0q9 8 18 0"/></g>
+        <g class="smile"><path d="M-11 12q11 12 22 0"/></g><g class="tiny"><path d="M-4 17q4 3 8 0"/></g><g class="frown"><path d="M-10 21q10-10 20 0"/></g>
+        <g class="zzz"><text x="78" y="-58">z</text><text x="94" y="-76">z</text></g></g></g></svg>
+    <svg class="map" viewBox="0 0 360 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M-200 300Q90 250 180 290T560 270V700H-200z" fill="#d7d2ff"/><path d="M-200 470Q60 420 200 460T560 440V700H-200z" fill="#ffdbe7"/>
+      <path class="wire" id="w1" d="M180 500C130 460 150 420 180 385"/><path class="wire" id="w2" d="M150 250C140 200 90 210 98 145"/><path class="wire" id="w3" d="M210 245C215 205 270 220 262 180"/>
+      <g class="stop" id="sBrowser"><rect class="cloud" x="100" y="496" width="160" height="78" rx="22"/><text class="name" x="180" y="532">Your browser</text><text class="time" x="180" y="554"></text></g>
+      <g class="stop" id="sGemini" transform="translate(98 110)"><path class="cloud" d="M-54 36a29 29 0 0 1-6-58 42 42 0 0 1 74-20 32 32 0 0 1 42 20 29 29 0 0 1 2 58z"/><text class="name" y="4">Gemini</text><text class="time" y="24"></text></g>
+      <g class="stop" id="sSupabase" transform="translate(262 146)"><path class="cloud" d="M-54 36a29 29 0 0 1-6-58 34 34 0 0 1 48-18 42 42 0 0 1 68 18 29 29 0 0 1 2 58z"/><text class="name" y="4">Supabase</text><text class="time" y="24"></text></g>
+      <g transform="translate(176 318)"><g class="float"><g fill="#fff"><circle cx="-66" cy="18" r="40"/><circle cx="-32" cy="-24" r="46"/><circle cx="30" cy="-28" r="52"/><circle cx="70" cy="16" r="42"/><rect x="-104" y="4" width="216" height="62" rx="31"/></g>
+      <g class="face" transform="translate(2 -8)" style="display:inline"><circle class="cheek" cx="-48" cy="16" r="10"/><circle class="cheek" cx="48" cy="16" r="10"/>
+        <g class="open"><circle cx="-28" r="8"/><circle cx="28" r="8"/><circle class="shine" cx="-25" cy="-3" r="2.500"/><circle class="shine" cx="31" cy="-3" r="2.500"/></g>
+        <g class="up"><circle cx="-24" cy="-6" r="8"/><circle cx="32" cy="-6" r="8"/><circle class="shine" cx="-20" cy="-10" r="3"/><circle class="shine" cx="36" cy="-10" r="3"/></g>
+        <g class="closed"><path d="M-37 0q9 8 18 0M19 0q9 8 18 0"/></g>
+        <g class="smile"><path d="M-11 12q11 12 22 0"/></g><g class="tiny"><path d="M-4 17q4 3 8 0"/></g><g class="frown"><path d="M-10 21q10-10 20 0"/></g>
+        <g class="zzz"><text x="78" y="-58">z</text><text x="94" y="-76">z</text></g></g></g></g>
+      <g class="stop" id="sRender" transform="translate(180 353)"><rect class="cloud" x="-58" y="-13" width="116" height="42" rx="21"/><text class="name" y="6">Render</text><text class="time" y="23"></text></g>
+      <g id="packet" visibility="hidden"><rect x="-15" y="-11" width="30" height="22" rx="6" fill="#fff5c9" stroke="#3b3466" stroke-width="2.500"/><path d="M-12-7L0 2 12-7" fill="none" stroke="#3b3466" stroke-width="2.500" stroke-linejoin="round"/></g>
     </svg>
-    <p id="tripNote" aria-live="polite">Send a message and its route and timing show up here.</p>
+    <p id="tripNote" aria-live="polite">Say something and I will show you where your message goes.</p>
   </section>
   <section class="talk" aria-label="Conversation">
     <div id="chat"></div>
     <form class="ask" id="form"><div class="box">
-      <textarea id="msg" rows="1" maxlength="2000" placeholder="Ask in English or Azerbaijani" aria-label="Your message"></textarea>
+      <textarea id="msg" rows="1" maxlength="2000" placeholder="Write to CloudMate" aria-label="Your message"></textarea>
       <button class="go" id="send" type="submit">Send</button>
     </div></form>
     <div class="under"><span>Conversations are saved. Leave out personal details.</span><button type="button" id="fresh">New chat</button></div>
@@ -135,7 +79,7 @@ ol.steps { padding-left:22px; max-width:68ch; margin:0; } .steps li { padding-le
 
 <main class="view sheet" id="howView" hidden><div>
   <h1>One message, four cloud services</h1>
-  <p class="lead">Cirro has no server of its own. Each part runs on a different cloud service, all on free plans.</p>
+  <p class="lead">Each part runs on a different cloud service, all on free plans.</p>
   <div class="wide"><table><thead><tr><th>Service</th><th>Job in this project</th><th>Cloud model</th><th>Right now</th></tr></thead><tbody>
     <tr><td><b>GitHub Pages</b></td><td>Delivers this website to your browser</td><td>Static hosting</td><td><span class="state"><span class="dot ok"></span>Online</span></td></tr>
     <tr><td><b>Render</b></td><td>Runs the Python backend, built with FastAPI</td><td>Platform as a service (PaaS)</td><td id="hRender"></td></tr>
@@ -160,219 +104,12 @@ ol.steps { padding-left:22px; max-width:68ch; margin:0; } .steps li { padding-le
 </div></main>
 </div>
 
-<script>
-const API_URL = "https://ai-chatbot-nv6a.onrender.com";
-
-const $ = id => document.getElementById(id);
-const chat = $("chat"), input = $("msg");
-const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-const secs = ms => ms == null ? "" : ms < 1000 ? Math.round(ms) + " ms" : (ms / 1000).toFixed(1) + " s";
-
-/* ---------- Views ---------- */
-function show(id) {
-  document.querySelectorAll(".view").forEach(v => v.hidden = v.id !== id);
-  document.querySelectorAll("nav button").forEach(b => b.dataset.view === id ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
-  if (id === "howView") checkHealth();
-  if (id === "chatView") chat.scrollTop = chat.scrollHeight;
-}
-document.querySelectorAll("nav button").forEach(b => b.onclick = () => show(b.dataset.view));
-
-/* ---------- Server status ---------- */
-let gemini = null;   // result of the last real answer in this tab
-function setStatus(cls, text) { $("status").children[0].className = "dot " + cls; $("status").children[1].textContent = text; }
-function light(id, cls, text) { const s = make("span", "state"); s.append(make("span", "dot " + cls), text); $(id).replaceChildren(s); }
-async function checkHealth() {
-  $("check").disabled = true;
-  light("hRender", "", "Checking"); light("hSupabase", "", "Checking");
-  light("hGemini", gemini == null ? "" : gemini ? "ok" : "bad", gemini == null ? "Send a message to test" : gemini ? "Answered your last message" : "Last message failed");
-  const slow = setTimeout(() => { setStatus("", "Waking up, up to a minute"); light("hRender", "", "Waking up"); }, 3000);
-  try {
-    const t = performance.now();
-    let r = await fetch(API_URL + "/health"), d = {};
-    if (r.ok) d = await r.json(); else r = await fetch(API_URL + "/");
-    if (!r.ok) throw 0;
-    setStatus("ok", "Online"); light("hRender", "ok", "Online, " + secs(performance.now() - t));
-    if (d.database == null) light("hSupabase", "", "Not reported"); else light("hSupabase", d.database ? "ok" : "bad", d.database ? "Connected" : "Not connected");
-  } catch { setStatus("bad", "Offline"); light("hRender", "bad", "No response"); light("hSupabase", "", "Unknown"); }
-  clearTimeout(slow); $("check").disabled = false;
-}
-$("check").onclick = checkHealth;
-
-/* ---------- The trip ---------- */
-const packet = $("packet"), still = matchMedia("(prefers-reduced-motion: reduce)");
-let tripNo = 0;
-const active = id => document.querySelectorAll(".stop").forEach(s => s.classList.toggle("active", s.id === id));
-const time = (id, t) => $(id).querySelector(".time").textContent = t;
-function fly(wire, back, ms, no) {
-  if (still.matches) return Promise.resolve();
-  const p = $(wire), len = p.getTotalLength(), t0 = performance.now();
-  return new Promise(done => {
-    const timer = setTimeout(done, ms + 300);   // hidden tabs pause animation frames
-    (function step(now) {
-      if (no !== tripNo) { clearTimeout(timer); return done(); }
-      const k = Math.min(1, Math.max(0, (now - t0) / ms)), e = k * k * (3 - 2 * k), q = p.getPointAtLength(len * (back ? 1 - e : e));
-      packet.setAttribute("cx", q.x); packet.setAttribute("cy", q.y);
-      if (k < 1) requestAnimationFrame(step); else { clearTimeout(timer); done(); }
-    })(t0);
-  });
-}
-async function depart() {
-  const no = ++tripNo;
-  ["sBrowser", "sRender", "sGemini", "sSupabase"].forEach(s => time(s, ""));
-  packet.setAttribute("visibility", still.matches ? "hidden" : "visible");
-  $("tripNote").textContent = "Your message is on its way to Gemini.";
-  active("sBrowser"); await fly("w1", false, 700, no); if (no !== tripNo) return;
-  active("sRender"); await fly("w2", false, 800, no); if (no !== tripNo) return;
-  active("sGemini"); packet.setAttribute("visibility", "hidden");
-}
-async function arrive(d, total) {
-  const no = ++tripNo, known = d.gemini_ms != null, net = known ? Math.max(0, total - d.gemini_ms - d.db_ms) : null;
-  time("sBrowser", secs(total) + " in total");
-  if (known) { time("sGemini", secs(d.gemini_ms)); time("sSupabase", d.saved ? secs(d.db_ms) : "not saved"); time("sRender", secs(net)); }
-  $("tripNote").textContent = known
-    ? `Gemini took ${secs(d.gemini_ms)}, ${d.saved ? "saving took " + secs(d.db_ms) : "the chat was not saved"}, and the network and Render took ${secs(net)}.`
-    : `Round trip: ${secs(total)}.`;
-  packet.setAttribute("visibility", still.matches ? "hidden" : "visible");
-  const legs = [["w2", true, "sRender"]];
-  if (!known || d.saved) legs.push(["w3", false, "sSupabase"], ["w3", true, "sRender"]);
-  legs.push(["w1", true, "sBrowser"]);
-  for (const [w, back, stop] of legs) { await fly(w, back, 450, no); if (no !== tripNo) return; active(stop); }
-  packet.setAttribute("visibility", "hidden"); active("");
-}
-function lost() { tripNo++; active(""); packet.setAttribute("visibility", "hidden"); $("tripNote").textContent = "This message did not make it back. Try sending it again."; }
-function resetTrip() { tripNo++; active(""); packet.setAttribute("visibility", "hidden"); ["sBrowser", "sRender", "sGemini", "sSupabase"].forEach(s => time(s, "")); $("tripNote").textContent = "Send a message and its route and timing show up here."; }
-
-/* ---------- Markdown: everything is escaped first, then only our own tags are added ---------- */
-const esc = s => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const inline = s => s.split(/(`[^`]+`)/).map((p, i) => i % 2 ? `<code>${p.slice(1, -1)}</code>`
-  : p.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/(^|\s)\*([^*\s][^*]*)\*/g, "$1<em>$2</em>")).join("");
-function markdown(src) {
-  return esc(src).split("```").map((block, i) => {
-    if (i % 2) return `<pre><code>${block.replace(/^[\w+#-]*\n/, "").trimEnd()}</code></pre>`;
-    let html = "", list = "", para = [];
-    const flush = () => { if (para.length) html += `<p>${para.join("<br>")}</p>`; para = []; };
-    const close = () => { if (list) html += `</${list}>`; list = ""; };
-    for (const line of block.split("\n")) {
-      let m;
-      if (!line.trim()) flush();
-      else if (m = line.match(/^#{1,6}\s+(.+)/)) { flush(); close(); html += `<h3>${inline(m[1])}</h3>`; }
-      else if (m = line.match(/^\s*(?:[-*•]|(\d+)[.)])\s+(.+)/)) {
-        flush(); const t = m[1] ? "ol" : "ul";
-        if (list !== t) { close(); html += m[1] ? `<ol start="${m[1]}">` : "<ul>"; list = t; }
-        html += `<li>${inline(m[2])}</li>`;
-      } else { close(); para.push(inline(line)); }
-    }
-    flush(); close(); return html;
-  }).join("");
-}
-
-/* ---------- Chat ---------- */
-const IDEAS = ["What is cloud computing?", "Compare IaaS, PaaS and SaaS", "Docker nədir? Sadə dildə izah et"];
-const newId = () => crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(36).slice(2);
-let state = { id: newId(), turns: [] }, busy = false;
-try { const s = JSON.parse(sessionStorage.getItem("cirro")); if (s && Array.isArray(s.turns)) state = s; } catch {}
-const keep = () => { try { sessionStorage.setItem("cirro", JSON.stringify(state)); } catch {} };
-const down = () => chat.scrollTop = chat.scrollHeight;
-
-function row(kind, text) {
-  const r = make("div", "row " + kind), b = make("div", "body");
-  if (kind === "bot") b.innerHTML = markdown(text); else b.textContent = text;
-  r.append(b); chat.append(r); down(); return r;
-}
-function answer(t) {
-  const r = row("bot", t.text), f = make("div", "foot"), c = make("button", "", "Copy");
-  c.type = "button";
-  c.onclick = async () => { try { await navigator.clipboard.writeText(t.text); c.textContent = "Copied"; } catch { c.textContent = "Copy failed"; } setTimeout(() => c.textContent = "Copy", 1500); };
-  f.append(c); if (t.model) f.append(make("span", "", t.model)); if (t.ms) f.append(make("span", "", secs(t.ms)));
-  r.append(f); down();
-}
-function draw() {
-  chat.replaceChildren();
-  if (!state.turns.length) {
-    const h = make("div", "hello"), list = make("div", "ideas");
-    for (const q of IDEAS) { const b = make("button", "", q); b.type = "button"; b.onclick = () => send(q); list.append(b); }
-    h.append(make("h1", "", "Ask a question and watch it cross the cloud"), make("p", "", "Cirro is an AI chatbot that shows its own work: which cloud services your message visits and how long each one takes. Write in English or Azerbaijani."), list);
-    chat.append(h);
-  }
-  for (const t of state.turns) t.role === "user" ? row("me", t.text) : answer(t);
-}
-async function send(text, retry) {
-  text = text.trim(); if (!text || busy) return;
-  busy = true; $("send").disabled = $("fresh").disabled = true;
-  chat.querySelector(".hello")?.remove(); chat.querySelectorAll(".fail").forEach(e => e.remove());
-  if (!retry) row("me", text);
-  const wait = make("div", "row"); wait.append(make("div", "foot", "Cirro is thinking")); chat.append(wait); down();
-  const slow = setTimeout(() => wait.firstChild.textContent = "Still working. If the server was asleep, the first answer can take about a minute.", 8000);
-  const t0 = performance.now(), stop = new AbortController(), limit = setTimeout(() => stop.abort(), 130000);
-  depart();
-  try {
-    let res;
-    try {
-      res = await fetch(API_URL + "/chat", { method: "POST", signal: stop.signal, headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text, session_id: state.id, history: state.turns.slice(-10).map(t => ({ role: t.role, text: t.text.slice(0, 4000) })) }) });
-    } catch { throw new Error("The server could not be reached. Check your connection and try again."); }
-    const d = await res.json().catch(() => ({}));
-    if (!res.ok || !d.reply) { if (res.status >= 500) gemini = false; throw new Error(typeof d.detail === "string" ? d.detail : `The server returned an error (${res.status}). Try again.`); }
-    const ms = performance.now() - t0, turn = { role: "bot", text: d.reply, model: d.model, ms };
-    wait.remove(); answer(turn); state.turns.push({ role: "user", text }, turn); keep();
-    gemini = true; setStatus("ok", "Online"); arrive(d, ms);
-  } catch (e) {
-    wait.remove(); lost();
-    const r = row("fail", e.message), again = make("button", "again", "Try again");
-    again.type = "button"; again.style.alignSelf = "flex-start"; again.onclick = () => send(text, true); r.append(again); down();
-  } finally {
-    clearTimeout(slow); clearTimeout(limit); busy = false; $("send").disabled = $("fresh").disabled = false;
-    if (matchMedia("(hover: hover)").matches) input.focus();
-  }
-}
-const grow = () => { input.style.height = "auto"; input.style.height = input.scrollHeight + "px"; };
-input.oninput = grow;
-input.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("form").requestSubmit(); } };
-$("form").onsubmit = e => { e.preventDefault(); if (busy) return; const t = input.value; input.value = ""; grow(); send(t); };
-$("fresh").onclick = () => { state = { id: newId(), turns: [] }; keep(); draw(); resetTrip(); input.focus(); };
-
-/* ---------- Dashboard ---------- */
-let token = "", logs = [];   // the token stays in memory only and is gone after a reload
-async function admin(path) {
-  let r;
-  try { r = await fetch(API_URL + path, { headers: { "X-Admin-Token": token } }); } catch { throw new Error("The server could not be reached, or the token contains unsupported characters."); }
-  const d = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(r.status === 401 ? "Wrong token. Use the ADMIN_TOKEN value from Render." : typeof d.detail === "string" ? d.detail : `The server returned an error (${r.status}). Check Render Logs.`);
-  return d;
-}
-const dayKey = d => new Date(d).toLocaleDateString("en-CA", { timeZone: "Asia/Baku" });
-async function loadDash() {
-  $("dashErr").textContent = ""; $("signIn").disabled = $("refresh").disabled = true; $("signIn").textContent = "Signing in";
-  try {
-    const [s, l] = await Promise.all([admin("/admin/stats"), admin("/admin/logs?limit=100")]);
-    logs = l;
-    const daily = s.daily || [6, 5, 4, 3, 2, 1, 0].map(i => { const date = dayKey(Date.now() - i * 864e5); return { date, count: logs.filter(x => dayKey(x.created_at) === date).length }; });
-    $("nTotal").textContent = s.total_requests; $("nToday").textContent = daily[6].count;
-    const ms = logs.map(x => x.response_ms).filter(x => x != null);
-    $("nAvg").parentNode.hidden = !ms.length; if (ms.length) $("nAvg").textContent = secs(ms.reduce((a, b) => a + b, 0) / ms.length);
-    const max = Math.max(1, ...daily.map(d => d.count));
-    $("bars").replaceChildren(...daily.map(d => { const c = make("div"), b = make("i"); b.style.height = d.count / max * 165 + "px"; c.title = `${d.date}: ${d.count} questions`; c.append(make("span", "", d.count), b); return c; }));
-    $("days").replaceChildren(...daily.map(d => make("span", "", new Date(d.date + "T00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }))));
-    $("rows").replaceChildren(...logs.map(x => {
-      const tr = make("tr"), clip = t => { const td = make("td"); td.append(make("div", "clip", t || "")); return td; };
-      tr.append(make("td", "nw", new Date(x.created_at).toLocaleString("en-GB", { timeZone: "Asia/Baku", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })), clip(x.user_message), clip(x.bot_reply), make("td", "nw", x.model || "Not recorded"), make("td", "nw", secs(x.response_ms) || "Not recorded"));
-      return tr;
-    }));
-    $("signForm").hidden = true; $("panel").hidden = false;
-  } catch (e) { $("dashErr").textContent = e.message; }
-  $("signIn").disabled = $("refresh").disabled = false; $("signIn").textContent = "Sign in";
-}
-$("signForm").onsubmit = e => { e.preventDefault(); token = $("token").value.trim(); loadDash(); };
-$("refresh").onclick = loadDash;
-$("signOut").onclick = () => { token = ""; logs = []; $("token").value = ""; $("rows").replaceChildren(); $("panel").hidden = true; $("signForm").hidden = false; };
-$("csv").onclick = () => {
-  const cell = v => { v = String(v ?? ""); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };   // the ' stops Excel running text as a formula
-  const keys = ["created_at", "session_id", "user_message", "bot_reply", "model", "response_ms"];
-  const a = make("a"); a.href = URL.createObjectURL(new Blob(["﻿" + [keys, ...logs.map(x => keys.map(k => x[k]))].map(r => r.map(cell).join(",")).join("\r\n")], { type: "text/csv" }));
-  a.download = "cirro-questions.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-};
-
-draw(); checkHealth();
-</script>
+<script src="js/app.js"></script>
+<script src="js/trip.js"></script>
+<script src="js/markdown.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/status.js"></script>
+<script>draw(); checkHealth();</script>
 </body>
 </html>
